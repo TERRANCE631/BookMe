@@ -3,7 +3,8 @@ import "dotenv/config";
 import cors from "cors";
 import http from "http";
 import { connectDB } from "./config/db.js";
-import router from "./routes/authRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import serviceRoutes from './routes/serviceRoutes.js'
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -23,7 +24,8 @@ app.get("/", (req, res) => {
     res.send("API is running...");
 });
 
-app.use('/api/auth', router)
+app.use('/api/auth', authRoutes)
+app.use('/api/services', serviceRoutes)
 
 const server = http.createServer(app);
 
